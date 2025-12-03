@@ -12,7 +12,16 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
+            \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\HandleInertiaRequests::class,
+            \App\Core\Middleware\SetTenantMiddleware::class,
+        ]);
+        
+        // Registrar alias para middlewares
+        $middleware->alias([
+            'permission' => \App\Http\Middleware\CheckPermission::class,
+            'subscription' => \App\Http\Middleware\CheckSubscription::class,
+            'module' => \App\Core\Middleware\CheckModuleAccess::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
